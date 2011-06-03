@@ -1,7 +1,7 @@
 # (RItools) Randomization Inference Tools
 
 This page contains the [R][] package ` RItools ` which is a joint
-project of [Jake Bowers][], [Ben Hansen][] and Mark Fredrickson[].
+project of [Jake Bowers][], [Ben Hansen][] and [Mark Fredrickson][].
 
 ## For Use Within R
 
@@ -81,6 +81,7 @@ views of the National Science Foundation (NSF).
   [R]: http://www.r-project.org
   [Jake Bowers]: http://www.jakebowers.org
   [Ben Hansen]: http://www.stat.lsa.umich.edu/~bbh/
+  [Make Fredrickson]: http://www.markmfredrickson.com/
   [SparseM]: http://www.econ.uiuc.edu/~roger/research/sparse/sparse.html
   [Stata]: http://www.stata.com/
   [install R, available from CRAN]: http://cran.r-project.org/
