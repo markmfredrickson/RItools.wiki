@@ -58,9 +58,11 @@ your ` profile.do `.
 
 ## Relevant Papers and Presentations
 
+A how-to guide on blocking, balance testing, and analysis using RItools and [Optmatch](/markmfredrickson/optmatch) appears in the [Newsletter of the APSA Experimental Section 2.1](http://scholar.harvard.edu/dtingley/files/may2011.pdf). 
+
 The paper which develops and explains the test statistics and tests used
 in RItools is: [Covariate Balance in Simple, Stratified and Clustered
-Comparative Studies][] (with [Ben Hansen][1]) * Statistical Science *
+Comparative Studies](http://arxiv.org/abs/0808.3857) (with [Ben Hansen][1]) * Statistical Science *
 2008, Vol. 23, No. 2, 219–236. Note that a typo on page 4 exists such
 that the variance of d should be Var(d) = (m/(m~t~m~c~))s^2^.
 
@@ -88,8 +90,6 @@ views of the National Science Foundation (NSF).
   [at the SSC repository]: http://econpapers.repec.org/software/bocbocode/S456989.htm
   [Roger Newson’s]: http://www.imperial.ac.uk/nhli/r.newson/
   [Rsource from SSC]: http://econpapers.repec.org/software/bocbocode/s456847.htm
-  [Covariate Balance in Simple, Stratified and Clustered Comparative
-  Studies]: http://arxiv.org/abs/0808.3857
   [1]: http://www.stat.lsa.umich.edu/~bbh
   [here]: pmposter2008-06-18.pdf
   [Dan Carpenter]: http://people.hmdc.harvard.edu/~dcarpent/
