@@ -1,7 +1,7 @@
 # (RItools) Randomization Inference Tools
 
 This page contains the [R][] package ` RItools ` which is a joint
-project of [Jake Bowers][], [Ben Hansen][] and [Mark Fredrickson][].
+project of [Jake Bowers][], [Ben Hansen][] and [Mark Fredrickson](http://www.markmfredrickson.com/).
 
 ## For Use Within R
 
