@@ -5,7 +5,7 @@ Prompted by the goals of enabling cluster aware calculations made from individua
 The proposal is to separate the calculations into 3 groups, as follows. 
 
 1. Descriptive statistics (standard differences, adjusted means, adjusted mean differences)
-2. univariate inferential statistics (Z statistics; univariate p values; variations on the adjusted mean difference and its SD tentatively termed "test statistics" and "test statistic null SDs", respectively).
+2. univariate inferential statistics (Z statistics; univariate p values; variations on the adjusted mean difference and its SD tentatively termed "sumstat" and "SD0.sumstat", respectively).
 3. multivariate inferential statistics (chi-square statistic and related; maybe later, univariate p-values also).
 
 Within the present (mid-2015) architecture of `xBalance`, the calculations are all made within `xBalanceEngine`.  Not clear whether this should stay the same or change.  One alternative would be to split `xBalanceEngine` contributions into `xBalanceDescriptives` and `xBalanceInferentials`, which may expect different weights and pre-transformations of data.
@@ -33,7 +33,7 @@ There should be an inferential statistics analog to the adjusted mean difference
 $$ \bf{Z}'\bf{q},\, \text{or maybe}\,  (\bf{1}-\bf{Z})'\bf{q},$$    
 where $\bf{Z}$ is the vector of treatment variables and $\bf{q}$ is a vector not affected by the treatment assignment, or perhaps only hypothesized to be the same whatever the treatment assignment.  Rosenbaum focuses on $\bf{Z}'\bf{q}, $; I have an ulterior motive also to include $(\bf{1}-\bf{Z})'\bf{q} $, presented below (Action Steps: sum statistics....). Note that covariances, variances etc of $\bf{Z}'\bf{q}$ and $(\bf{1}-\bf{Z})'\bf{q} $ relate to each other very simply. Either way, let's term the output column "`sumstat`".  
 
-In any case the output column`adj.diff.null.sd` should go away -- "adj.diff" refers to something descriptive, while "null.sd" properly references something inferential.  An alternative would be to interpret `report` requests for `adj.mean.diffs.null.sd` as requests for the means and SDs of the sum statistic, "`E0.sumstat`" and "`V0.sumstat`" -- or just as requests for the ensemble of univariate inferential measures. 
+In any case the output column`adj.diff.null.sd` should go away -- "adj.diff" refers to something descriptive, while "null.sd" properly references something inferential.  An alternative would be to interpret `report` requests for `adj.mean.diffs.null.sd` as requests for the means and SDs of the sum statistic, "`E0.sumstat`" and "`SE0.sumstat`" -- or just as requests for the ensemble of univariate inferential measures. 
 
 A next step will be to enable a means of identifying clusters to `xBalance`, then have the inferential statistics calculated with reference to clustering.  Specifically, the inferential statistics are to be based on comparing cluster totals across treatment and control groups.   (For a UI proposal, see below under Action Steps.) Note that post alignment transforms are applied prior to aggregation for clustering. 
 
@@ -63,10 +63,11 @@ Treatment assignment of clusters may be encoded within a single individual-level
 2. At most one `cluster` term is permitted.  It's an error if not `nlevels(factor(clusterIDs))==nlevels(interaction(clusterIDs, zz,drop=T))`, where `zz` is the treatment variable.
 3. For each stratifying factor `ss` -- in terms internal to `xBalance`, each column of `ss.df` --  it's an error of not `nlevels(factor(clusterIDs))==nlevels(interaction(clusterIDs, ss,drop=T))`
 4. No imbalances calculated on the `cluster` term (i.e., it doesn't participate in `mm1`).
-5. For each stratifying factor, the following statistics are calculated without attention to clustering: std.diffs, adj.means, adj.mean.diffs.
-6. For each stratifying factor, a new statistic is introduced: adj.mean.diffs.clus. This is the d(Z,x) statistic of Hansen & Bowers (2008, Statistical Science, Sec 3): it works by summing each variable within each cluster, creating a matrix of cluster totals; recalculating stratum weights by applying the provided `stratum.weights` function to a cluster-level data frame, encoding treatment assignments and stratum membership of _clusters_, then multiplying the result by average cluster size within the stratum; then figuring the adjusted mean difference of cluster totals, with those weights.  
-7. The new adj.mean.diffs.clus statistic is returned to the user either if the `report` argument explicitly asks for it or if any of z.scores, p.values, adj.mean.diffs.null.sd, or chisquare.test are requested (in `report`) 
-7. The statistics z.scores, p.values, adj.mean.diffs.null.sd and chisquare.test and associated are then based on adj.mean.diffs.clus calculations.  
+5. For each stratifying factor, descriptive statistics are calculated without attention to clustering: std.diffs, adj.means, adj.mean.diffs.
+6. For each stratifying factor, new inferential statistic "sumstat", along w/ "E0.sumstat" and "SD0.sumstat". For now, these are treatment group totals $\bf{Z}'\bf{q}$, although later options will be introduced under which the sum statistic would be of the form $(\bf{1} - \bf{Z})'\bf{q}$.  
+7. No more "adj.diff.null.sd" statistics. "adj.mean.diffs.null.sd" in the report call is deprecated, for the time being interpreted as a request for univariate inferential statistics (eg "E0.sumstat", "SD0.sumstat").  Requests for z.scores or p.values are also interpreted as requests for the bundle of univariate inferentials.
+8. z.scores are based on these new sumstat calcs. Calculations of "E0.sumstat", "SD0.sumstat" are in turn cluster-aware.
+9. when requested, chisquare tests are based on the vector difference of `sumstat - E0.sumstat`, pre- and post-multiplied with the inverse of their (cluster-aware) covariance matrix. But, we might postpone cluster-aware chisquare tests until we have a fix for [#25](https://github.com/markmfredrickson/RItools/issues/25)
 
 
 ### Calcs of sum statistics & corresponding moments
