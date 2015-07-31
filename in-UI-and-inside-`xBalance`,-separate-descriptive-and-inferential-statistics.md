@@ -94,9 +94,23 @@ A measure intended to cover us now while leaving the door open to fancy multivar
 - maybe multivariate methods later -- don't present this to users in a way that ties us to using `p.adjust`.
 - "hochberg" and "hommel" methods seem to assume things that don't apply in our context, so don't support them.
 
+## `Design` Objects
+
+It may help to clarify the role for front-end and back-end processing as well as descriptive versus inferential statistics to come up with an internal API. In particular, the first front end step will would be to distill the formula and data into a `Design` object. The design object would basically be a data.frame with one row for each cluster. The table would have the following:
+- `n`: The number of units in the cluster.
+- `z`: The observed treatment assignment of the cluster.
+- One factor column per stratification
+- All other columns would be cluster totals on the covariates (as generated from summing up a model matrix by cluster). (It may also be possible to include a matrix as a "column" in a data.frame, which would be convenient.)
+
+We would probably also want to have some attributes/additional S4 fields to communicate strata weights, which columns are stratification columns, and whether an unstratified comparison should be computed.
+
+This idea would have `xBalance` be responsible for checking inputs and forming the `Design` object. We could then write `design2Descriptives` and `design2Inferentials` to get what we want from these. This is similar to the current setup but more cleanly separates responsibilities, which will making testing a little cleaner.
+
+
 ## Notes
 
 <a name="adjmdnote">1</a> To give a little more detail: since the adjusted mean difference, being a descriptive statistic, is calculated without use of the post-alignment transform, the post-alignment transform also does not affect its null standard deviation, despite the latter being better described as an inferential than as a descriptive statistic.
 
 
 <a name="codeenhance">2</a>: e.g.,replacing `split`/`unsplit` combo's w/ sparse matrix multiplications, or maybe uses of `data.table`...
+
